@@ -1,0 +1,39 @@
+import React from "react";
+import Heroslider from "../components/Heroslider";
+import FeaturedFoods from "../pages/FeaturedFoods";
+import { useLoaderData } from "react-router";
+
+export default function Home() {
+  const FeaturedFoodsData = useLoaderData();
+
+  // Convert "Serves 3 people" --> 3
+  const sortedFoods = [...FeaturedFoodsData].sort((a, b) => {
+    const qtyA = parseInt(a.quantity.match(/\d+/)[0]);
+    const qtyB = parseInt(b.quantity.match(/\d+/)[0]);
+    return qtyB - qtyA; // highest first
+  });
+
+  // Pick first 6 items
+  const FeaturedFoodsDataTop6 = sortedFoods.slice(0, 6);
+
+  console.log(FeaturedFoodsData);
+  return (
+    <div>
+      <Heroslider></Heroslider>
+      <div className="w-full min-h-screen p-6 md:p-10  bg-[radial-gradient(circle_at_20%_80%,rgba(255,182,153,0.3)_0%,transparent_50%),radial-gradient(circle_at_80%_20%,rgba(255,244,214,0.5)_0%,transparent_50%),radial-gradient(circle_at_40%_40%,rgba(255,182,153,0.1)_0%,transparent_50%)]">
+        <h1 className="text-3xl text-black text-center md:text-4xl font-bold  mb-6">
+          Featured Foods
+        </h1>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {FeaturedFoodsDataTop6.map((FeaturedFoodData) => (
+            <FeaturedFoods
+              key={FeaturedFoodsData._id}
+              FeaturedFoodData={FeaturedFoodData}
+            ></FeaturedFoods>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

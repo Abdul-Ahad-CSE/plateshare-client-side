@@ -10,6 +10,7 @@ import PrivateRoute from "../provider/PrivateRoute";
 import ViewAllFoods from "../pages/ViewAllFoods";
 import FoodCardDetails from "../pages/FoodCardDetails";
 import AddFoods from "../pages/AddFoods";
+import ManageMyFoods from "../pages/ManageMyFoods";
 
 export const router = createBrowserRouter([
   {
@@ -46,6 +47,16 @@ export const router = createBrowserRouter([
           <PrivateRoute>
             <AddFoods></AddFoods>
           </PrivateRoute>
+        ),
+      },
+      {
+        path: "/manage-my-foods",
+          loader: () => fetch("http://localhost:3000/foods"),
+        element: (
+          <PrivateRoute> 
+            <ManageMyFoods></ManageMyFoods>
+          </PrivateRoute>,
+          
         ),
       },
     ],

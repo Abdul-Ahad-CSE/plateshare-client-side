@@ -16,7 +16,7 @@ export default function Home() {
   // Pick first 6 items
   const FeaturedFoodsDataTop6 = sortedFoods.slice(0, 6);
 
-  console.log(FeaturedFoodsData);
+  //console.log(FeaturedFoodsData);
   return (
     <div>
       <Heroslider></Heroslider>

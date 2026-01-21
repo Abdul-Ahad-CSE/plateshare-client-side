@@ -51,13 +51,14 @@ export const router = createBrowserRouter([
       },
       {
         path: "/manage-my-foods",
-          loader: () => fetch("http://localhost:3000/foods"),
+         
         element: (
           <PrivateRoute> 
             <ManageMyFoods></ManageMyFoods>
-          </PrivateRoute>,
-          
-        ),
+          </PrivateRoute>
+         
+        ), 
+        loader: () => fetch("http://localhost:3000/foods"),
       },
     ],
   },

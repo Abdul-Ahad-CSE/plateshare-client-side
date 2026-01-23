@@ -39,10 +39,17 @@ export default function ManageMyFoods() {
       .then((res) => res.json())
       .then((data) => {
         console.log(data);
-        toast.success("Successfully updated!");
+
+        if (data.result.matchedCount > 0) {
+          toast.success("Successfully updated!");
+          setIsModalOpen(false);
+        } else {
+          toast.error("No changes were made!");
+        }
       })
       .catch((err) => {
         console.log(err);
+        toast.error("Update failed");
       });
   };
 
@@ -121,7 +128,7 @@ export default function ManageMyFoods() {
 
       {/* MODAL */}
       {isModalOpen && selectedFood && (
-        <div className="fixed inset-0 bg-white bg-opacity-40 flex justify-center items-center z-50">
+        <div className="fixed inset-0 bg-gray-900/50 flex justify-center items-center z-50">
           <div className="bg-white rounded-xl w-full max-w-3xl p-6 shadow-2xl relative">
             <h2 className="text-2xl font-bold mb-6 text-center">Update Food</h2>
 

@@ -2,6 +2,7 @@ import React from "react";
 import Heroslider from "../components/Heroslider";
 import FeaturedFoods from "../pages/FeaturedFoods";
 import { useLoaderData } from "react-router";
+import ShareFoodSection from "../components/ShareFoodSection";
 
 export default function Home() {
   const FeaturedFoodsData = useLoaderData();
@@ -34,6 +35,8 @@ export default function Home() {
           ))}
         </div>
       </div>
+     <ShareFoodSection></ShareFoodSection>
     </div>
+
   );
 }

@@ -56,7 +56,7 @@ export default function Navbar() {
                   <a className="hover:text-[#6B8E63]">Home</a>
                 </li>
               </Link>
-              <Link to="/">
+              <Link to="/available-foods">
                 <li>
                   <a className="hover:text-[#6B8E63]">Available Foods</a>
                 </li>
@@ -117,7 +117,7 @@ export default function Navbar() {
                 <a className="hover:text-[#6B8E63]">Home</a>
               </li>
             </Link>
-            <Link to="/">
+            <Link to="/available-foods">
               <li>
                 <a className="hover:text-[#6B8E63]">Available Foods</a>
               </li>

@@ -11,6 +11,7 @@ import ViewAllFoods from "../pages/ViewAllFoods";
 import FoodCardDetails from "../pages/FoodCardDetails";
 import AddFoods from "../pages/AddFoods";
 import ManageMyFoods from "../pages/ManageMyFoods";
+import AvailableFoods from "../pages/AvailableFoods";
 
 export const router = createBrowserRouter([
   {
@@ -37,8 +38,17 @@ export const router = createBrowserRouter([
         loader: () => fetch("http://localhost:3000/foods"),
       },
       {
+        path: "/available-foods",
+        element: <AvailableFoods></AvailableFoods>,
+        loader: () => fetch("http://localhost:3000/foods"),
+      },
+      {
         path: "/food-card-details/:_id",
-        element: <FoodCardDetails></FoodCardDetails>,
+        element: (
+          <PrivateRoute>
+            <FoodCardDetails></FoodCardDetails>
+          </PrivateRoute>
+        ),
         loader: () => fetch("http://localhost:3000/foods"),
       },
       {
@@ -51,13 +61,12 @@ export const router = createBrowserRouter([
       },
       {
         path: "/manage-my-foods",
-         
+
         element: (
-          <PrivateRoute> 
+          <PrivateRoute>
             <ManageMyFoods></ManageMyFoods>
           </PrivateRoute>
-         
-        ), 
+        ),
         loader: () => fetch("http://localhost:3000/foods"),
       },
     ],

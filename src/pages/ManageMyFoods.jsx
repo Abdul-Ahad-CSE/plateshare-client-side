@@ -14,6 +14,8 @@ export default function ManageMyFoods() {
   const [selectedFood, setSelectedFood] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+
+  //Update
   const handleUpdate = (e) => {
     e.preventDefault();
 
@@ -54,6 +56,7 @@ export default function ManageMyFoods() {
       });
   };
 
+  // Delete
   const handleDelete = (foodId) => {
     //e.preventDefault();
     console.log(foodId);
@@ -237,7 +240,7 @@ export default function ManageMyFoods() {
                 </div>
               </div>
 
-              {/* BUTTONS SIDE BY SIDE */}
+             
               <div className="flex gap-4 mt-6">
                 <button type="submit" className="btn btn-neutral w-1/2">
                   Update Food

@@ -2,6 +2,7 @@ import React, { use } from "react";
 import logo from "../assets/logo.png";
 import { Link } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import { HashLink } from "react-router-hash-link";
 
 export default function Navbar() {
   const { user, logOut } = use(AuthContext);
@@ -81,16 +82,14 @@ export default function Navbar() {
                   <a className="hover:text-[#6B8E63]">My Profile</a>
                 </li>
               </Link>
-              <Link to="/">
-                <li>
-                  <a className="hover:text-[#6B8E63]">Process</a>
-                </li>
-              </Link>
-              <Link to="/">
-                <li>
-                  <a className="hover:text-[#6B8E63]">Mission</a>
-                </li>
-              </Link>
+              <HashLink smooth to="/#process">
+                <li className="hover:text-[#6B8E63] cursor-pointer">Process</li>
+              </HashLink>
+
+              {/* Mission Link */}
+              <HashLink smooth to="/#mission">
+                <li className="hover:text-[#6B8E63] cursor-pointer">Mission</li>
+              </HashLink>
 
               {/* LOGOUT for MOBILE */}
               {user && (
@@ -168,7 +167,10 @@ export default function Navbar() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/manage-my-foods" className="hover:text-[#6B8E63]">
+                    <Link
+                      to="/manage-my-foods"
+                      className="hover:text-[#6B8E63]"
+                    >
                       Manage My Foods
                     </Link>
                   </li>

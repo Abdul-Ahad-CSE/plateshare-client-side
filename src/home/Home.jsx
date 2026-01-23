@@ -37,10 +37,15 @@ export default function Home() {
           ))}
         </div>
       </div>
-     <ShareFoodSection></ShareFoodSection>
-     <HowItWorksSection></HowItWorksSection>
-     <OurMissionSection></OurMissionSection>
-    </div>
+      <ShareFoodSection></ShareFoodSection>
 
+      <div id="process">
+        <HowItWorksSection></HowItWorksSection>
+      </div>
+
+      <div id="mission">
+        <OurMissionSection></OurMissionSection>
+      </div>
+    </div>
   );
 }

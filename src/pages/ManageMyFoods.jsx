@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
+import Swal from "sweetalert2";
 
 export default function ManageMyFoods() {
   const { user } = useContext(AuthContext);
@@ -51,6 +52,44 @@ export default function ManageMyFoods() {
         console.log(err);
         toast.error("Update failed");
       });
+  };
+
+  const handleDelete = (foodId) => {
+    //e.preventDefault();
+    console.log(foodId);
+
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        fetch(`http://localhost:3000/foods/${foodId}`, {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data);
+
+            Swal.fire({
+              title: "Deleted!",
+              text: "Your file has been deleted.",
+              icon: "success",
+            });
+          })
+          .catch((err) => {
+            console.log(err);
+            toast.error("Delete failed");
+          });
+      }
+    });
   };
 
   return (
@@ -126,7 +165,7 @@ export default function ManageMyFoods() {
         ))}
       </div>
 
-      {/* MODAL */}
+      {/* update MODAL */}
       {isModalOpen && selectedFood && (
         <div className="fixed inset-0 bg-gray-900/50 flex justify-center items-center z-50">
           <div className="bg-white rounded-xl w-full max-w-3xl p-6 shadow-2xl relative">

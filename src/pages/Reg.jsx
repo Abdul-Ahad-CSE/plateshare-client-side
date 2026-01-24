@@ -1,6 +1,7 @@
 import React, { use } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import toast from "react-hot-toast";
 
 export default function Reg() {
   const { createUser, setUser, updateUser } = use(AuthContext);
@@ -29,7 +30,7 @@ export default function Reg() {
             navigate(`${location.state? location.state : "/"}`)
           })
           .catch((error) => {
-            console.log(error);
+           // console.log(error);
             setUser(user);
           });
         setUser(user);
@@ -37,7 +38,7 @@ export default function Reg() {
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorMessage);
+       toast(errorMessage);
         // ..
       });
   };

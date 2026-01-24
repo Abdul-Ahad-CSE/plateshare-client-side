@@ -41,7 +41,7 @@ export default function ManageMyFoods() {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log(data);
+       // console.log(data);
 
         if (data.result.matchedCount > 0) {
           toast.success("Successfully updated!");
@@ -51,7 +51,7 @@ export default function ManageMyFoods() {
         }
       })
       .catch((err) => {
-        console.log(err);
+       // console.log(err);
         toast.error("Update failed");
       });
   };
@@ -59,7 +59,7 @@ export default function ManageMyFoods() {
   // Delete
   const handleDelete = (foodId) => {
     //e.preventDefault();
-    console.log(foodId);
+    //console.log(foodId);
 
     Swal.fire({
       title: "Are you sure?",
@@ -79,7 +79,7 @@ export default function ManageMyFoods() {
         })
           .then((res) => res.json())
           .then((data) => {
-            console.log(data);
+            //console.log(data);
 
             Swal.fire({
               title: "Deleted!",
@@ -88,7 +88,7 @@ export default function ManageMyFoods() {
             });
           })
           .catch((err) => {
-            console.log(err);
+            //console.log(err);
             toast.error("Delete failed");
           });
       }

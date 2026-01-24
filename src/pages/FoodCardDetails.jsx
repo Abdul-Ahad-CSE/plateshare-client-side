@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function FoodCardDetails() {
   const { user } = useContext(AuthContext);
@@ -30,41 +30,43 @@ export default function FoodCardDetails() {
   const [request, setRequest] = useState(false);
 
   //Handle Food Request: Post request to database
-  const handleRequest = (e) =>{
+  const handleRequest = (e) => {
     e.preventDefault();
 
     const requestFoodData = {
-        name: user?.displayName,
-     userEmail: user?.email,
-     _Id:_id,
+      name: user?.displayName,
+      userEmail: user?.email,
+      _Id: _id,
       photoURL: food_image,
       status: "Pending",
-
-    }
+      whyNeedFood: e.target.reason.value,
+      myContact: e.target.MyContact.value,
+      myLocation: e.target.MyLocation.value,
+    };
     //console.log(requestFoodData);
 
-    
-    fetch('http://localhost:3000/foodRequest', {
+    fetch("http://localhost:3000/foodRequest", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(requestFoodData)
+      body: JSON.stringify(requestFoodData),
     })
-    .then(res => res.json())
-    .then(data=> {
-      toast.success("Successfully added!")
-      console.log(data)
-    })
-    .catch(err => {
-      console.log(err)
-    })
-
-  }
+      .then((res) => res.json())
+      .then((data) => {
+        toast.success("Request Successfully added!");
+        setRequest(false);
+       // console.log(data);
+      })
+      .catch((err) => {
+       // console.log(err);
+      });
+  };
 
   return (
     <>
       <div className="min-h-screen w-full px-4 py-10 flex justify-center bg-[radial-gradient(circle_at_30%_70%,rgba(173,216,230,0.35),transparent_60%),radial-gradient(circle_at_70%_30%,rgba(255,182,193,0.4),transparent_60%)]">
+        <Toaster position="top-center" reverseOrder={false} />
         <div className="max-w-3xl w-full bg-white/60 backdrop-blur-lg shadow-xl rounded-2xl p-6 sm:p-10 border border-white/40">
           {/* Image */}
           <div className="w-full h-64 sm:h-80 rounded-xl overflow-hidden shadow-md mb-6">
@@ -153,7 +155,9 @@ export default function FoodCardDetails() {
       {request && (
         <div className="fixed inset-0 bg-gray-900/50 flex justify-center items-center z-50">
           <div className="bg-white rounded-xl w-full max-w-3xl p-6 shadow-2xl relative">
-            <h2 className="text-2xl font-bold mb-6 text-center">Request Food</h2>
+            <h2 className="text-2xl font-bold mb-6 text-center">
+              Request Food
+            </h2>
 
             <form onSubmit={handleRequest}>
               {/* Two Column Grid */}
@@ -178,8 +182,6 @@ export default function FoodCardDetails() {
                     className="input input-bordered w-full"
                   />
                 </div>
-
-               
               </div>
 
               <div className="flex gap-4 mt-6">

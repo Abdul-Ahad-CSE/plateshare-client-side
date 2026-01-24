@@ -53,10 +53,10 @@ export default function AddFoods() {
     .then(res => res.json())
     .then(data=> {
       toast.success("Successfully added!")
-      console.log(data)
+      //console.log(data)
     })
     .catch(err => {
-      console.log(err)
+      //console.log(err)
     })
 
   };

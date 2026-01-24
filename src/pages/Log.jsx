@@ -1,6 +1,7 @@
 import React, { use, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function Log() {
   const [error,setError] = useState("");
@@ -17,6 +18,7 @@ export default function Log() {
     signIn(email,password)
       .then((result) => {
         const user = result.user;
+        toast("You logged in successfully");
        //console.log(user);
         navigate(`${location.state? location.state : "/"}`)
       })
@@ -30,6 +32,7 @@ export default function Log() {
   };
   return (
     <div className="flex justify-center min-h-screen items-center">
+       <Toaster position="top-center" reverseOrder={false} />
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
         <h2 className="font-semibold text-2xl text-center">
           Login Your Account

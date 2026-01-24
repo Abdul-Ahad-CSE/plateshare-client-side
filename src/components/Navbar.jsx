@@ -3,27 +3,30 @@ import logo from "../assets/logo.png";
 import { Link } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { HashLink } from "react-router-hash-link";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function Navbar() {
   const { user, logOut } = use(AuthContext);
 
   const handleLogout = () => {
-    console.log("Logging out...");
+    //console.log("Logging out...");
     logOut()
       .then(() => {
-        alert("YOur logged out successfully");
+        toast("You logged out successfully");
       })
       .catch((error) => {
-        console.log(error);
+        //console.log(error);
       });
   };
 
   return (
+    
     <div
       className="
      bg-[radial-gradient(circle_at_20%_80%,rgba(255,182,153,0.3)_0%,transparent_50%),radial-gradient(circle_at_80%_20%,rgba(255,244,214,0.5)_0%,transparent_50%),radial-gradient(circle_at_40%_40%,rgba(255,182,153,0.1)_0%,transparent_50%)]
    "
     >
+      <Toaster position="top-center" reverseOrder={false} />
       <div className="navbar  py-0">
         {" "}
         {/* <- bg*/}

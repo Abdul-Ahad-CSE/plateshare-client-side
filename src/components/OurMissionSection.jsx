@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const OurMissionSection = () => {
-  // Replace this URL with your actual image from one of the resource sites provided
   const missionImageUrl =
 "https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
   return (
@@ -31,7 +30,6 @@ const OurMissionSection = () => {
             are valued and connections are made over shared meals.
           </p>
           <div className="pt-4">
-             {/* This button style should match your main Hero button as per requirements */}
             <button className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-300">
               Join Our Community
             </button>

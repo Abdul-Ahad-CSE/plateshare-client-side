@@ -57,7 +57,6 @@ export default function Heroslider() {
       >
         {sliderData.map((slide) => (
           <SwiperSlide key={slide.id}>
-            {/* Background-image approach (works with imported assets) */}
             <div
               className="relative w-full h-full bg-cover bg-center flex items-center justify-center px-4 py-8"
               style={{ backgroundImage: `url(${slide.image})` }} // <-- fixed syntax (backticks)

@@ -72,11 +72,7 @@ export default function Navbar() {
                   <a className="hover:text-[#6B8E63]">Manage My Foods</a>
                 </li>
               </Link>
-              <Link to="/">
-                <li>
-                  <a className="hover:text-[#6B8E63]">My Food Request</a>
-                </li>
-              </Link>
+    
               <Link to="/my-profile">
                 <li>
                   <a className="hover:text-[#6B8E63]">My Profile</a>
@@ -174,11 +170,7 @@ export default function Navbar() {
                       Manage My Foods
                     </Link>
                   </li>
-                  <li>
-                    <Link to="/my-requests" className="hover:text-[#6B8E63]">
-                      My Food Requests
-                    </Link>
-                  </li>
+                 
                   <li>
                     <Link to="/my-profile" className="hover:text-[#6B8E63]">
                       My Profile

@@ -79,8 +79,7 @@ export default function Heroslider() {
 
                 <Link
                 to="/view-all-foods"
-                  className=" btn bg-[linear-gradient(135deg,#CF723F,#D98E63,#A6A971,#7E9A67,#6B8E63)] 
-                  hover:bg-[linear-gradient(135deg,#d98357,#e5a97b,#b6b880,#8fa976,#7aa173)] btn-sm sm:btn-lg transform transition-transform duration-300 hover:scale-105"
+                   className="px-8 py-3 rounded-xl font-semibold text-white shadow-lg transition-all duration-200 active:scale-95 bg-green-500 hover:bg-green-600"
                 >
                   View All Foods
                 </Link>

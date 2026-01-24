@@ -19,33 +19,33 @@ export default function Footer() {
 
         {/* Services */}
         <nav>
-          <h6 className="footer-title text-white">Services</h6>
+          <h6 className="footer-title text-black">Services</h6>
 
-          <a className="link link-hover text-white/90">Food Listings</a>
-          <a className="link link-hover text-white/90">Community Drives</a>
-          <a className="link link-hover text-white/90">Volunteer</a>
-          <a className="link link-hover text-white/90">Donation Support</a>
+          <a className="link link-hover text-black/90">Food Listings</a>
+          <a className="link link-hover text-black/90">Community Drives</a>
+          <a className="link link-hover text-black/90">Volunteer</a>
+          <a className="link link-hover text-black/90">Donation Support</a>
         </nav>
 
         {/* Company */}
         <nav>
-          <h6 className="footer-title text-white">About</h6>
-          <a className="link link-hover text-white/90">Our Mission</a>
-          <a className="link link-hover text-white/90">Team</a>
-          <a className="link link-hover text-white/90">Contact</a>
-          <a className="link link-hover text-white/90">News & Updates</a>
+          <h6 className="footer-title text-black">About</h6>
+          <a className="link link-hover text-black/90">Our Mission</a>
+          <a className="link link-hover text-black/90">Team</a>
+          <a className="link link-hover text-black/90">Contact</a>
+          <a className="link link-hover text-black/90">News & Updates</a>
         </nav>
 
         {/* Legal */}
         <nav>
-          <h6 className="footer-title text-white">Legal</h6>
-          <a className="link link-hover text-white/90">Terms of Use</a>
-          <a className="link link-hover text-white/90">Privacy Policy</a>
-          <a className="link link-hover text-white/90">Cookie Policy</a>
+          <h6 className="footer-title text-black">Legal</h6>
+          <a className="link link-hover text-black/90">Terms of Use</a>
+          <a className="link link-hover text-black/90">Privacy Policy</a>
+          <a className="link link-hover text-black/90">Cookie Policy</a>
         </nav>
       </div>
 
-      <p className="text-center mt-10 text-white/90 text-sm">
+      <p className="text-center mt-10 text-black/90 text-sm">
         © {new Date().getFullYear()} Community Food Sharing Hub — All rights
         reserved.
       </p>

@@ -5,7 +5,7 @@ export default function MyProfile() {
    const { user } = React.useContext(AuthContext);
   return (
     <div>
-      {user && user.email}
+      {/* {user && user.email} */}
       <Toaster position="top-center" reverseOrder={false} />
       <div className="max-w-3xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
       <Toaster position="top-center" reverseOrder={false} />

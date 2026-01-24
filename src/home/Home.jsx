@@ -9,14 +9,16 @@ import OurMissionSection from "../components/OurMissionSection";
 export default function Home() {
   const FeaturedFoodsData = useLoaderData();
 
-  // Convert "Serves 3 people" --> 3
-  const sortedFoods = [...FeaturedFoodsData].sort((a, b) => {
-    const qtyA = parseInt(a.quantity.match(/\d+/)[0]);
-    const qtyB = parseInt(b.quantity.match(/\d+/)[0]);
-    return qtyB - qtyA; // highest first
+  const getQuantityNumber = (quantity) => {
+    if (!quantity || typeof quantity !== "string") return 0;
+    const match = quantity.match(/\d+/);
+    return match ? parseInt(match[0]) : 0;
+  };
+
+  const sortedFoods = [...(FeaturedFoodsData || [])].sort((a, b) => {
+    return getQuantityNumber(b.quantity) - getQuantityNumber(a.quantity);
   });
 
-  // Pick first 6 items
   const FeaturedFoodsDataTop6 = sortedFoods.slice(0, 6);
 
   //console.log(FeaturedFoodsData);

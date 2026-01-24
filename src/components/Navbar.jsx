@@ -20,7 +20,6 @@ export default function Navbar() {
   };
 
   return (
-    
     <div
       className="
      bg-[radial-gradient(circle_at_20%_80%,rgba(255,182,153,0.3)_0%,transparent_50%),radial-gradient(circle_at_80%_20%,rgba(255,244,214,0.5)_0%,transparent_50%),radial-gradient(circle_at_40%_40%,rgba(255,182,153,0.1)_0%,transparent_50%)]
@@ -75,7 +74,7 @@ export default function Navbar() {
                   <a className="hover:text-[#6B8E63]">Manage My Foods</a>
                 </li>
               </Link>
-    
+
               <Link to="/my-profile">
                 <li>
                   <a className="hover:text-[#6B8E63]">My Profile</a>
@@ -105,31 +104,34 @@ export default function Navbar() {
           </div>
 
           <img className="w-40 h-20" src={logo} alt="" />
-          {user && user.email}
+          {/* {user && user.email} */}
         </div>
         {/* ------------------- NAV CENTER ------------------- */}
-        <div className="navbar-center hidden lg:flex">
+        <div className="navbar-center items-center hidden lg:flex">
           <ul className="menu menu-horizontal px-4 gap-2 z-10 text-sm font-medium">
-            <Link to="/">
-              <li>
-                <a className="hover:text-[#6B8E63]">Home</a>
-              </li>
-            </Link>
-            <Link to="/available-foods">
-              <li>
-                <a className="hover:text-[#6B8E63]">Available Foods</a>
-              </li>
-            </Link>
-            <Link to="/">
-              <li>
-                <a className="hover:text-[#6B8E63]">Process</a>
-              </li>
-            </Link>
-            <Link to="/">
-              <li>
-                <a className="hover:text-[#6B8E63]">Mission</a>
-              </li>
-            </Link>
+            <li>
+              <Link to="/" className="hover:text-[#6B8E63]">
+                Home
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/available-foods" className="hover:text-[#6B8E63]">
+                Available Foods
+              </Link>
+            </li>
+
+            <li>
+              <HashLink smooth to="/#process" className="hover:text-[#6B8E63]">
+                Process
+              </HashLink>
+            </li>
+
+            <li>
+              <HashLink smooth to="/#mission" className="hover:text-[#6B8E63]">
+                Mission
+              </HashLink>
+            </li>
           </ul>
         </div>
         {/* ------------------- NAV END ------------------- */}
@@ -173,7 +175,7 @@ export default function Navbar() {
                       Manage My Foods
                     </Link>
                   </li>
-                 
+
                   <li>
                     <Link to="/my-profile" className="hover:text-[#6B8E63]">
                       My Profile
@@ -205,7 +207,7 @@ export default function Navbar() {
 
               <Link
                 to="/auth/login"
-                 className="px-8 py-3 rounded-xl font-semibold text-white shadow-lg transition-all duration-200 active:scale-95 bg-green-500 hover:bg-green-600"
+                className="px-8 py-3 rounded-xl font-semibold text-white shadow-lg transition-all duration-200 active:scale-95 bg-green-500 hover:bg-green-600"
               >
                 Login
               </Link>
